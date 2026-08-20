@@ -206,11 +206,18 @@ GPU + 655 MB corpus/index + 2.7 GB VRAM + 3 GB models). GitHub Pages can only
 serve static files, so it hosts the **frontend**; the **FastAPI backend** runs
 on a GPU VM/container. See [`docs/retrieval/DEPLOYMENT.md`](docs/retrieval/DEPLOYMENT.md).
 
+[![Pages deploy](https://github.com/Prasiddh2140/VoiceRagAgent/actions/workflows/deploy.yml/badge.svg)](https://github.com/Prasiddh2140/VoiceRagAgent/actions/workflows/deploy.yml)
+
 - **Frontend → GitHub Pages:** `.github/workflows/deploy.yml` builds
   `frontend/dist` on every push to `main` and publishes it.
-  One-time setup: *Settings → Pages → Build and deployment → Source:
-  "GitHub Actions"*. The site is served at
-  `https://<owner>.github.io/VoiceRagAgent/`.
+  One-time setup (repo settings — must be *saved* on
+  https://github.com/Prasiddh2140/VoiceRagAgent/settings/pages):
+  *Settings → Pages → Build and deployment → Source: "GitHub Actions"*.
+  The site is served at `https://prasiddh2140.github.io/VoiceRagAgent/`.
+  If the deploy job fails with *"Failed to create deployment (status: 404)…
+  Ensure GitHub Pages has been enabled"*, the Pages source setting is not in
+  effect — re-check it (a site whose source is *Deploy from a branch* rejects
+  Actions deployments with exactly that error).
 - **Backend → GPU VM/container:** run the Docker image (or uvicorn directly)
   with `data/` mounted and `SARVAM_API_KEY` set (see `Dockerfile`).
 - **Wiring:** build the frontend with `VITE_API_BASE_URL` set to the deployed
