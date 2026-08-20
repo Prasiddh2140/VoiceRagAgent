@@ -1,0 +1,7 @@
+Answer the query in the same language using ONLY the context below. Keep it to 1 short sentence. No markdown/references. If context is insufficient, reply exactly with: "I couldn't find enough reliable information to answer that confidently."
+
+Context:
+{context}
+
+Query: {query}
+Answer:

@@ -1,0 +1,435 @@
+{
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.11",
+    "cpus": 16,
+    "numpy": "2.2.6",
+    "timestamp": "2026-08-18T09:40:15Z"
+  },
+  "corpus": {
+    "total_passages": 139147,
+    "unique_passage_ids": 139147,
+    "duplicate_passage_ids": 0,
+    "missing_text": 0,
+    "missing_language": 0,
+    "missing_normalized_text": 0,
+    "invalid_language_codes": 0,
+    "nfkc_errors": 0,
+    "text_equals_normalized": 134120,
+    "text_differs_normalized": 5027,
+    "languages": {
+      "eng": 9942,
+      "asm": 9940,
+      "ben": 9938,
+      "guj": 9943,
+      "hin": 9937,
+      "kan": 9942,
+      "mal": 9939,
+      "mar": 9939,
+      "nep": 9935,
+      "ori": 9929,
+      "pan": 9942,
+      "san": 9941,
+      "tam": 9942,
+      "urd": 9938
+    },
+    "relevant_passages": 9184,
+    "corpus_load_time_s": 1.0060131549835205,
+    "traceability_sample": [
+      {
+        "passage_id": "326006_san_p2",
+        "found_in_prod": true,
+        "language": "san",
+        "document_id": 326006,
+        "text_len": 614,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "656106_mal_p5",
+        "found_in_prod": true,
+        "language": "mal",
+        "document_id": 656106,
+        "text_len": 261,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "399378_asm_p2",
+        "found_in_prod": true,
+        "language": "asm",
+        "document_id": 399378,
+        "text_len": 179,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "594637_ben_p2",
+        "found_in_prod": true,
+        "language": "ben",
+        "document_id": 594637,
+        "text_len": 205,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "253621_ori_p7",
+        "found_in_prod": true,
+        "language": "ori",
+        "document_id": 253621,
+        "text_len": 230,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "596330_mar_p2",
+        "found_in_prod": true,
+        "language": "mar",
+        "document_id": 596330,
+        "text_len": 243,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "39772_ori_p4",
+        "found_in_prod": true,
+        "language": "ori",
+        "document_id": 39772,
+        "text_len": 294,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "599114_pan_p8",
+        "found_in_prod": true,
+        "language": "pan",
+        "document_id": 599114,
+        "text_len": 626,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "51139_guj_p1",
+        "found_in_prod": true,
+        "language": "guj",
+        "document_id": 51139,
+        "text_len": 295,
+        "is_relevant": false
+      },
+      {
+        "passage_id": "344165_tam_p2",
+        "found_in_prod": true,
+        "language": "tam",
+        "document_id": 344165,
+        "text_len": 740,
+        "is_relevant": false
+      }
+    ],
+    "status": "VERIFIED"
+  },
+  "bm25": {
+    "production_index": {
+      "exists": true,
+      "size_mb": 190.40826606750488,
+      "load_time_s": 2.436920642852783,
+      "corpus_size_N": 139147,
+      "vocab_size": 665833,
+      "avg_doc_length": 52.24356974997664,
+      "num_postings": 5263141,
+      "unique_terms": 665833,
+      "pid_alignment": true,
+      "k1": 1.5,
+      "b": 0.75,
+      "idf_formula": "log(1 + (N - df + 0.5) / (df + 0.5))",
+      "tokenizer": "NFKC-aware whitespace + Indic punctuation strip"
+    },
+    "phase4_index": {
+      "exists": true,
+      "tokenizer": "naive \\W+ split"
+    },
+    "status": "VERIFIED"
+  },
+  "bm25_benchmark": {
+    "method_a_dict_search_only": {
+      "n": 200,
+      "min": 0.040099999750964344,
+      "mean": 2.3025249999045627,
+      "p50": 1.2268500013306038,
+      "p90": 5.995329998768284,
+      "p95": 7.359234998148167,
+      "p99": 10.854768998688076,
+      "max": 12.335300001723226,
+      "std": 2.602130707538735
+    },
+    "method_b_vectorbm25": {
+      "n": 200,
+      "min": 2.915700002631638,
+      "mean": 7.281825000045501,
+      "p50": 5.9145499999431195,
+      "p90": 12.937070000043605,
+      "p95": 15.416264999112169,
+      "p99": 19.79690599899186,
+      "max": 38.395899999159155,
+      "std": 4.451471848737783
+    },
+    "method_a_with_preprocessing": {
+      "n": 200,
+      "min": 0.04359999729786068,
+      "mean": 2.8254015000129584,
+      "p50": 1.3676999988092575,
+      "p90": 7.601910001176291,
+      "p95": 9.674105000522099,
+      "p99": 12.991333998506876,
+      "max": 17.395300001226133,
+      "std": 3.3131941991224623
+    },
+    "discrepancy_analysis": {
+      "previous_2ms": "phase3_build.py: dict-based search, search-only timing, 200 queries",
+      "previous_6ms": "phase2_benchmark.py: VectorBM25 (numpy), search-only timing, 200 queries",
+      "root_cause": "VectorBM25 allocates full N-sized numpy array per query + uses argpartition; dict-based method only touches non-zero scores",
+      "correct_baseline_method": "Method A: Dict-based search (production implementation)",
+      "correct_baseline_p50": 1.2268500013306038,
+      "measurement_definition": "Search-only latency: from function entry to sorted top-k return. Excludes index load, query preprocessing, and result formatting."
+    }
+  },
+  "dense": {
+    "faiss_index_exists": true,
+    "passage_ids_exists": true,
+    "corpus_exists": true,
+    "faiss_manifest": {
+      "index_type": "IndexFlatIP",
+      "dimension": 768,
+      "total_vectors": 139804,
+      "build_time_seconds": 0.26055216789245605,
+      "exact_search_avg_latency_ms": 43.42803478240967,
+      "approximate_benchmarks": {
+        "index_type": "IndexIVFFlat",
+        "nlist": 256,
+        "nprobe": 16,
+        "build_time_seconds": 11.330540418624878,
+        "avg_latency_ms": 2.828364372253418,
+        "recall_at_10_vs_exact": 1.0
+      },
+      "timestamp": "2026-08-15T19:18:59Z"
+    },
+    "num_vectors": 139804,
+    "faiss_load_time_s": 0.43572235107421875,
+    "faiss_ntotal": 139804,
+    "faiss_dim": 768,
+    "faiss_type": "IndexFlatIP",
+    "model_dir": "D:\\Datasets\\MSMARCO-XI\\data\\models\\multilingual_retriever\\full_train",
+    "model_dir_exists": true,
+    "model_load_time_s": 3.206719398498535,
+    "model_max_seq_length": 128,
+    "embedding_latency": {
+      "n": 200,
+      "min": 28.17240000149468,
+      "mean": 35.7695345000684,
+      "p50": 33.469899999545305,
+      "p90": 38.38522999867564,
+      "p95": 40.794824999284174,
+      "p99": 50.90246299980204,
+      "max": 384.4585000006191,
+      "std": 25.01379285723285
+    },
+    "faiss_search_latency": {
+      "n": 200,
+      "min": 40.53310000017518,
+      "mean": 44.774001500136364,
+      "p50": 44.073649998608744,
+      "p90": 48.19388000032632,
+      "p95": 49.9857550017623,
+      "p99": 53.83177199837519,
+      "max": 61.686000000918284,
+      "std": 2.933342036511337
+    },
+    "total_dense_latency": {
+      "n": 200,
+      "min": 69.57930000135093,
+      "mean": 80.54353600020477,
+      "p50": 77.99654999871564,
+      "p90": 86.08743000186223,
+      "p95": 89.77299999933163,
+      "p99": 100.93705399933228,
+      "max": 438.29009999899426,
+      "std": 26.16705139766006
+    }
+  },
+  "hybrid": {
+    "implementation": "phase4/hybrid_retriever.py",
+    "fusion_method": "RRF (Reciprocal Rank Fusion)",
+    "k_rrf": 60,
+    "depth": 100,
+    "also_has": "Linear fusion with alpha=0.5",
+    "importable": true
+  },
+  "retrieval_quality": {
+    "evaluable_queries": 319,
+    "unanswerable_queries": 181,
+    "corpus_incomplete_queries": 0,
+    "overall": {
+      "R@5": 0.02871697268248992,
+      "R@10": 0.03455739662636214,
+      "MRR@10": 0.2465591879384983,
+      "n_r5": 319,
+      "n_r10": 319,
+      "n_mrr": 319
+    },
+    "same_language": {
+      "R@10": 0.48380355276906994,
+      "n": 319
+    },
+    "cross_language": {
+      "R@10": 0.0,
+      "n": 319
+    },
+    "per_language": {
+      "tam": {
+        "R@10": 0.03409090909090909,
+        "n": 22
+      },
+      "hin": {
+        "R@10": 0.04723502304147465,
+        "n": 31
+      },
+      "pan": {
+        "R@10": 0.040816326530612235,
+        "n": 21
+      },
+      "guj": {
+        "R@10": 0.026397515527950305,
+        "n": 23
+      },
+      "kan": {
+        "R@10": 0.034679089026915105,
+        "n": 23
+      },
+      "asm": {
+        "R@10": 0.03231292517006802,
+        "n": 21
+      },
+      "mal": {
+        "R@10": 0.03306878306878306,
+        "n": 27
+      },
+      "urd": {
+        "R@10": 0.04938271604938271,
+        "n": 27
+      },
+      "ben": {
+        "R@10": 0.04258241758241758,
+        "n": 26
+      },
+      "nep": {
+        "R@10": 0.021739130434782605,
+        "n": 23
+      },
+      "san": {
+        "R@10": 0.012987012987012986,
+        "n": 22
+      },
+      "ori": {
+        "R@10": 0.031385281385281384,
+        "n": 33
+      },
+      "mar": {
+        "R@10": 0.03571428571428571,
+        "n": 20
+      }
+    }
+  },
+  "prime_minister_test": {
+    "queries": [
+      {
+        "query": "Who is the current Prime Minister of India?",
+        "language": "eng",
+        "bm25_hits": 10,
+        "bm25_top_scores": [
+          36.28342293675041,
+          36.19156534842707,
+          36.18771082388653
+        ],
+        "bm25_top_pids": [
+          "5048_eng_p4",
+          "5048_eng_p7",
+          "760671_eng_p0"
+        ],
+        "bm25_latency_ms": 14.902699997037416,
+        "dense_hits": 10,
+        "dense_latency_ms": 55.910600000061095,
+        "total_latency_ms": 70.81329999709851
+      },
+      {
+        "query": "भारत के वर्तमान प्रधानमंत्री कौन हैं?",
+        "language": "hin",
+        "bm25_hits": 10,
+        "bm25_top_scores": [
+          19.750808080442802,
+          18.980622238732614,
+          18.31962151766571
+        ],
+        "bm25_top_pids": [
+          "658633_hin_p3",
+          "760671_hin_p6",
+          "553144_hin_p5"
+        ],
+        "bm25_latency_ms": 8.208700000977842,
+        "dense_hits": 10,
+        "dense_latency_ms": 45.5255999986548,
+        "total_latency_ms": 53.73429999963264
+      }
+    ],
+    "assessment": "BM25 returns lexically similar but irrelevant passages. Dense retrieval may also return unrelated passages. This is the expected baseline failure - corpus does not contain current political facts.",
+    "status": "BASELINE_FAILURE"
+  },
+  "answer_pipeline": {
+    "model_free_answerer": {
+      "file": "phase6/model_free/model_free_answerer.py",
+      "components": [
+        "QueryClassifier (keyword regex)",
+        "CandidateExtractor (regex patterns)",
+        "MathematicalRanker (linear combination)",
+        "ConfidenceEstimator (logistic sigmoid)",
+        "FallbackGenerator (refusal strings)"
+      ],
+      "confidence_threshold": 0.35,
+      "has_answerability_gate": false,
+      "has_evidence_sufficiency_gate": false
+    },
+    "deterministic_answerer": {
+      "file": "phase6/answer_engine/deterministic_answerer.py",
+      "components": [
+        "QueryClassifier",
+        "CandidateExtractor",
+        "CandidateRanker (neural)",
+        "ConfidenceModel",
+        "FallbackGenerator"
+      ],
+      "confidence_threshold": 0.35
+    },
+    "execution_path": [
+      "1. Query → QueryClassifier (classify query type)",
+      "2. Retrieved passages → CandidateExtractor (extract spans)",
+      "3. Candidates → MathematicalRanker (score with features)",
+      "4. Top candidate → ConfidenceEstimator (sigmoid probability)",
+      "5. If confidence < 0.35 → FallbackGenerator (refusal)",
+      "6. If no candidates → FallbackGenerator (refusal)",
+      "7. Otherwise → Return top candidate as answer"
+    ],
+    "can_refuse": true,
+    "when_extractive_qa_invoked": "Never in model-free path; used in deterministic answerer fallback",
+    "when_llm_fallback_invoked": "When confidence < 0.35 AND deterministic answerer is used (imports FallbackGenerator from phase5.generation)",
+    "routing_decision": "Hardcoded: ModelFreeAnswerer OR DeterministicAnswerer (not dynamically routed)",
+    "status": "VERIFIED"
+  },
+  "cache": {
+    "retrieval_cache": {
+      "file": "phase5/retrieval/retrieval_cache.py",
+      "implementation": "Dict-based with thread-safe Lock",
+      "key": "normalized_query + '||' + target_lang",
+      "normalization": "lowercase + strip + collapse whitespace",
+      "hit_path": "Return cached result directly",
+      "miss_path": "Return None, caller must compute"
+    },
+    "answer_cache": {
+      "file": "phase5/retrieval/retrieval_cache.py",
+      "implementation": "Dict-based with MD5 fingerprint",
+      "key": "MD5(normalized_query + '||' + sorted_passage_ids)"
+    },
+    "in_official_benchmark": false,
+    "note": "Cache is NOT used in our benchmarks. All measurements are cache-miss (cold).",
+    "status": "VERIFIED"
+  }
+}

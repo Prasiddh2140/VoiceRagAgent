@@ -1,0 +1,140 @@
+{
+    "baseline": {
+        "ttft_p50": 828.55525,
+        "ttft_p95": 1100.7682599999996,
+        "load_p50": 469.2695,
+        "prompt_eval_p50": 260.0105,
+        "prompt_tokens_mean": 2553.7,
+        "eval_p50": 69.18549999999999,
+        "eval_tokens_mean": 18.9,
+        "e2e_p50": 840.4730558395386,
+        "e2e_p95": 1110.6647253036494,
+        "samples": [
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u0b95\u0bbe\u0ba9\u0bcd\u0b95\u0bbf\u0bb0\u0bc0\u0b9f\u0bcd \u0ba4\u0bc2\u0ba3\u0bcd \u0b87\u0b9f\u0bbf\u0baa\u0bcd\u0baa\u0bc1 \u0b9a\u0bc6\u0bb2\u0bb5\u0bc1 1400 \u0b85\u0b9f\u0bbf \u0b95\u0bbe\u0bb0\u0bc7\u0b9c\u0bcd \u0b89\u0bb3\u0bcd\u0bb3\u0ba4\u0bc1.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently."
+        ]
+    },
+    "opt_prompt": {
+        "ttft_p50": 904.8231,
+        "ttft_p95": 1306.7739749999998,
+        "load_p50": 461.54089999999997,
+        "prompt_eval_p50": 249.2385,
+        "prompt_tokens_mean": 2470.5,
+        "eval_p50": 71.554,
+        "eval_tokens_mean": 38.7,
+        "e2e_p50": 913.3789539337158,
+        "e2e_p95": 1315.2525305747984,
+        "samples": [
+            "I couldn't find enough reliable information to answer that confidently.",
+            "140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n140000\n14",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' = 2800 x 10' = 28000'",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u06a9\u0646\u06a9\u0631\u06cc\u0679 \u06a9\u0627\u0644\u0645 \u06a9\u06d2 \u0627\u0646\u06c1\u0627\u0645 3,200 \u0688\u0627\u0644\u0631 \u06c1\u0648\u06af\u06cc \u06cc\u0627 \u062a\u0648 \u0645\u0631\u0628\u0639 \u0641\u0679 (140 \u0645\u0631\u0628\u0639 \u0641\u0679 x 100 \u0679\u06a9\u0691\u06d2 @ 3,200 \u0688\u0627\u0644\u0631) \u06cc\u0627 \u0645\u0631\u0628\u0639 \u06af\u0632 (1 \u0645\u0631\u0628\u0639 \u06cc\u0627\u0631\u0688\u06d4",
+            "\u09eb \u09ab\u09c1\u099f \u09ec \u0987\u099e\u09cd\u099a\u09bf \u09b8\u09c7\u09ae\u09bf \u09b9\u09b2 \u09ec\u09e6 \u0987\u099e\u09cd\u099a\u09bf + \u09ec = \u09ed\u09e6 \u0987\u099e\u09cd\u099a\u09bf"
+        ]
+    },
+    "limit_16": {
+        "ttft_p50": 592.70985,
+        "ttft_p95": 609.203755,
+        "load_p50": 466.0349,
+        "prompt_eval_p50": 8.878,
+        "prompt_tokens_mean": 2470.5,
+        "eval_p50": 75.48150000000001,
+        "eval_tokens_mean": 14.5,
+        "e2e_p50": 600.6321907043457,
+        "e2e_p95": 617.9980158805847,
+        "samples": [
+            "I couldn't find enough reliable information to answer that confidently.",
+            "140000.000000000",
+            "14 x 20 x 10' \u0915\u093e\u0901\u0915\u094d\u0930",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u0b15\u0b02",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u06a9\u0646\u06a9\u0631\u06cc",
+            "\u09eb \u09ab\u09c1\u099f \u09ec \u0987\u099e\u09cd\u099a"
+        ]
+    },
+    "limit_12": {
+        "ttft_p50": 605.6955,
+        "ttft_p95": 639.87145,
+        "load_p50": 474.6818,
+        "prompt_eval_p50": 10.974499999999999,
+        "prompt_tokens_mean": 2470.5,
+        "eval_p50": 76.5705,
+        "eval_tokens_mean": 12.0,
+        "e2e_p50": 613.9119863510132,
+        "e2e_p95": 649.0925550460815,
+        "samples": [
+            "I couldn't find enough reliable information to answer that confidently.",
+            "140000.00000",
+            "14 x 20 x 10' \u0915",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10'",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u06a9",
+            "\u09eb \u09ab\u09c1\u099f \u09ec \u0987"
+        ]
+    },
+    "limit_8": {
+        "ttft_p50": 608.20925,
+        "ttft_p95": 652.345365,
+        "load_p50": 463.955,
+        "prompt_eval_p50": 13.8645,
+        "prompt_tokens_mean": 2470.5,
+        "eval_p50": 74.92,
+        "eval_tokens_mean": 8.0,
+        "e2e_p50": 617.6198720932007,
+        "e2e_p95": 665.8290982246399,
+        "samples": [
+            "I couldn't find enough reliable information to",
+            "140000.0",
+            "14 x 20 x ",
+            "I couldn't find enough reliable information to",
+            "14 x 20 x ",
+            "I couldn't find enough reliable information to",
+            "I couldn't find enough reliable information to",
+            "I couldn't find enough reliable information to",
+            "14 x 20 x ",
+            "\u09eb \u09ab\u09c1\u099f "
+        ]
+    },
+    "streaming_16": {
+        "ttft_p50": 539.0305519104004,
+        "ttft_p95": 896.9598650932305,
+        "load_p50": 470.88205000000005,
+        "prompt_eval_p50": 7.496,
+        "prompt_tokens_mean": 2470.5,
+        "eval_p50": 90.84649999999999,
+        "eval_tokens_mean": 14.5,
+        "e2e_p50": 632.1142911911011,
+        "e2e_p95": 1017.8620338439935,
+        "samples": [
+            "I couldn't find enough reliable information to answer that confidently.",
+            "140000.000000000",
+            "14 x 20 x 10' \u0915\u093e\u0901\u0915\u094d\u0930",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u0b15\u0b02",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "I couldn't find enough reliable information to answer that confidently.",
+            "14 x 20 x 10' \u06a9\u0646\u06a9\u0631\u06cc",
+            "\u09eb \u09ab\u09c1\u099f \u09ec \u0987\u099e\u09cd\u099a"
+        ]
+    }
+}

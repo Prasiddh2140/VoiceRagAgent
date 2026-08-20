@@ -1,0 +1,41 @@
+{
+  "production_corpus": {
+    "total_passages": 139147,
+    "relevant_passages": 9184,
+    "unique_after_dedup": 139146,
+    "passages_per_language": {
+      "eng": 9942,
+      "asm": 9940,
+      "ben": 9938,
+      "guj": 9943,
+      "hin": 9937,
+      "kan": 9942,
+      "mal": 9939,
+      "mar": 9939,
+      "nep": 9935,
+      "ori": 9929,
+      "pan": 9942,
+      "san": 9941,
+      "tam": 9942,
+      "urd": 9938
+    },
+    "file_size_mb": 247.0356912612915
+  },
+  "bm25_index": {
+    "vocab_size": 665833,
+    "build_time_s": 24.14883303642273,
+    "index_size_mb": 190.40826606750488
+  },
+  "benchmark": {
+    "queries": 195,
+    "answerable": 117,
+    "unanswerable": 78
+  },
+  "latency": {
+    "p50": 2.002239227294922,
+    "p95": 17.13511943817137,
+    "p99": 23.89852762222289,
+    "mean": 5.029270648956299
+  },
+  "timestamp": "2026-08-18T09:02:28.429096Z"
+}

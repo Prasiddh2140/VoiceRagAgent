@@ -1,0 +1,691 @@
+{
+  "phase": 6,
+  "description": "Extractive Answer + Evidence Verification Benchmark",
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "faiss": "1.15.0",
+    "cpus": 16,
+    "timestamp": "2026-08-18T14:06:08Z"
+  },
+  "benchmark": {
+    "total_queries": 195,
+    "answerable_queries": 117,
+    "unanswerable_queries": 78,
+    "canonical_queries": 15,
+    "languages": [
+      "eng",
+      "asm",
+      "ben",
+      "guj",
+      "hin",
+      "kan",
+      "mal",
+      "mar",
+      "nep",
+      "ori",
+      "pan",
+      "san",
+      "tam",
+      "urd"
+    ],
+    "query_types": [
+      "DESCRIPTION",
+      "ENTITY",
+      "LOCATION",
+      "NUMERIC",
+      "PERSON"
+    ]
+  },
+  "method_comparison": {
+    "phase5_gate": {
+      "threshold": 0.62,
+      "supported_precision": null,
+      "answer_recall": 0.9658119658119658,
+      "unsupported_acceptance": 0.5384615384615384,
+      "f1": 0.8308823529411764,
+      "fpr": 0.5384615384615384
+    },
+    "existing_model_free": {
+      "supported_precision": null,
+      "answer_recall": 0.9829059829059829,
+      "unsupported_acceptance": 0.9230769230769231,
+      "f1": 0.756578947368421,
+      "fpr": 0.9230769230769231
+    },
+    "phase6_evidence": {
+      "threshold": 0.5,
+      "supported_precision": 0.875,
+      "answer_recall": 0.5384615384615384,
+      "unsupported_acceptance": 0.11538461538461539,
+      "f1": 0.6666666666666667,
+      "fpr": 0.11538461538461539,
+      "n_direct": 72,
+      "n_partial": 33,
+      "n_unsupported": 90
+    }
+  },
+  "threshold_sweep": [
+    {
+      "threshold": 0.25,
+      "n": 195,
+      "tp": 76,
+      "fp": 16,
+      "fn": 41,
+      "tn": 62,
+      "accuracy": 0.7076923076923077,
+      "precision": 0.8260869565217391,
+      "recall": 0.6495726495726496,
+      "f1": 0.7272727272727273,
+      "specificity": 0.7948717948717948,
+      "fpr": 0.20512820512820512,
+      "fnr": 0.3504273504273504,
+      "unsupported_acceptance": 0.20512820512820512,
+      "supported_precision": 0.8260869565217391,
+      "n_direct": 92
+    },
+    {
+      "threshold": 0.3,
+      "n": 195,
+      "tp": 76,
+      "fp": 16,
+      "fn": 41,
+      "tn": 62,
+      "accuracy": 0.7076923076923077,
+      "precision": 0.8260869565217391,
+      "recall": 0.6495726495726496,
+      "f1": 0.7272727272727273,
+      "specificity": 0.7948717948717948,
+      "fpr": 0.20512820512820512,
+      "fnr": 0.3504273504273504,
+      "unsupported_acceptance": 0.20512820512820512,
+      "supported_precision": 0.8260869565217391,
+      "n_direct": 92
+    },
+    {
+      "threshold": 0.35,
+      "n": 195,
+      "tp": 76,
+      "fp": 16,
+      "fn": 41,
+      "tn": 62,
+      "accuracy": 0.7076923076923077,
+      "precision": 0.8260869565217391,
+      "recall": 0.6495726495726496,
+      "f1": 0.7272727272727273,
+      "specificity": 0.7948717948717948,
+      "fpr": 0.20512820512820512,
+      "fnr": 0.3504273504273504,
+      "unsupported_acceptance": 0.20512820512820512,
+      "supported_precision": 0.8260869565217391,
+      "n_direct": 92
+    },
+    {
+      "threshold": 0.4,
+      "n": 195,
+      "tp": 76,
+      "fp": 16,
+      "fn": 41,
+      "tn": 62,
+      "accuracy": 0.7076923076923077,
+      "precision": 0.8260869565217391,
+      "recall": 0.6495726495726496,
+      "f1": 0.7272727272727273,
+      "specificity": 0.7948717948717948,
+      "fpr": 0.20512820512820512,
+      "fnr": 0.3504273504273504,
+      "unsupported_acceptance": 0.20512820512820512,
+      "supported_precision": 0.8260869565217391,
+      "n_direct": 92
+    },
+    {
+      "threshold": 0.45,
+      "n": 195,
+      "tp": 68,
+      "fp": 11,
+      "fn": 49,
+      "tn": 67,
+      "accuracy": 0.6923076923076923,
+      "precision": 0.8607594936708861,
+      "recall": 0.5811965811965812,
+      "f1": 0.6938775510204083,
+      "specificity": 0.8589743589743589,
+      "fpr": 0.14102564102564102,
+      "fnr": 0.4188034188034188,
+      "unsupported_acceptance": 0.14102564102564102,
+      "supported_precision": 0.8607594936708861,
+      "n_direct": 79
+    },
+    {
+      "threshold": 0.5,
+      "n": 195,
+      "tp": 63,
+      "fp": 9,
+      "fn": 54,
+      "tn": 69,
+      "accuracy": 0.676923076923077,
+      "precision": 0.875,
+      "recall": 0.5384615384615384,
+      "f1": 0.6666666666666667,
+      "specificity": 0.8846153846153846,
+      "fpr": 0.11538461538461539,
+      "fnr": 0.46153846153846156,
+      "unsupported_acceptance": 0.11538461538461539,
+      "supported_precision": 0.875,
+      "n_direct": 72
+    },
+    {
+      "threshold": 0.55,
+      "n": 195,
+      "tp": 50,
+      "fp": 4,
+      "fn": 67,
+      "tn": 74,
+      "accuracy": 0.6358974358974359,
+      "precision": 0.9259259259259259,
+      "recall": 0.42735042735042733,
+      "f1": 0.5847953216374269,
+      "specificity": 0.9487179487179487,
+      "fpr": 0.05128205128205128,
+      "fnr": 0.5726495726495726,
+      "unsupported_acceptance": 0.05128205128205128,
+      "supported_precision": 0.9259259259259259,
+      "n_direct": 54
+    },
+    {
+      "threshold": 0.6,
+      "n": 195,
+      "tp": 45,
+      "fp": 2,
+      "fn": 72,
+      "tn": 76,
+      "accuracy": 0.6205128205128205,
+      "precision": 0.9574468085106383,
+      "recall": 0.38461538461538464,
+      "f1": 0.5487804878048781,
+      "specificity": 0.9743589743589743,
+      "fpr": 0.02564102564102564,
+      "fnr": 0.6153846153846154,
+      "unsupported_acceptance": 0.02564102564102564,
+      "supported_precision": 0.9574468085106383,
+      "n_direct": 47
+    },
+    {
+      "threshold": 0.65,
+      "n": 195,
+      "tp": 36,
+      "fp": 2,
+      "fn": 81,
+      "tn": 76,
+      "accuracy": 0.5743589743589743,
+      "precision": 0.9473684210526315,
+      "recall": 0.3076923076923077,
+      "f1": 0.464516129032258,
+      "specificity": 0.9743589743589743,
+      "fpr": 0.02564102564102564,
+      "fnr": 0.6923076923076923,
+      "unsupported_acceptance": 0.02564102564102564,
+      "supported_precision": 0.9473684210526315,
+      "n_direct": 38
+    },
+    {
+      "threshold": 0.7,
+      "n": 195,
+      "tp": 27,
+      "fp": 1,
+      "fn": 90,
+      "tn": 77,
+      "accuracy": 0.5333333333333333,
+      "precision": 0.9642857142857143,
+      "recall": 0.23076923076923078,
+      "f1": 0.3724137931034483,
+      "specificity": 0.9871794871794872,
+      "fpr": 0.01282051282051282,
+      "fnr": 0.7692307692307693,
+      "unsupported_acceptance": 0.01282051282051282,
+      "supported_precision": 0.9642857142857143,
+      "n_direct": 28
+    },
+    {
+      "threshold": 0.75,
+      "n": 195,
+      "tp": 13,
+      "fp": 1,
+      "fn": 104,
+      "tn": 77,
+      "accuracy": 0.46153846153846156,
+      "precision": 0.9285714285714286,
+      "recall": 0.1111111111111111,
+      "f1": 0.19847328244274806,
+      "specificity": 0.9871794871794872,
+      "fpr": 0.01282051282051282,
+      "fnr": 0.8888888888888888,
+      "unsupported_acceptance": 0.01282051282051282,
+      "supported_precision": 0.9285714285714286,
+      "n_direct": 14
+    }
+  ],
+  "per_language": {
+    "asm": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 6,
+      "recall": 0.6666666666666666
+    },
+    "ben": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8571428571428571,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 7,
+      "recall": 0.6666666666666666
+    },
+    "guj": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 5,
+      "recall": 0.4444444444444444
+    },
+    "hin": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8333333333333334,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 6,
+      "recall": 0.5555555555555556
+    },
+    "kan": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8333333333333334,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 6,
+      "recall": 0.5555555555555556
+    },
+    "mal": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 6,
+      "recall": 0.6666666666666666
+    },
+    "mar": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 5,
+      "recall": 0.4444444444444444
+    },
+    "nep": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 4,
+      "recall": 0.4444444444444444
+    },
+    "ori": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 6,
+      "recall": 0.6666666666666666
+    },
+    "pan": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8,
+      "unsupported_acceptance": 0.3333333333333333,
+      "n_direct": 10,
+      "recall": 0.8888888888888888
+    },
+    "san": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 3,
+      "recall": 0.3333333333333333
+    },
+    "tam": {
+      "n": 15,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.8571428571428571,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 7,
+      "recall": 0.6666666666666666
+    },
+    "urd": {
+      "n": 15,
+      "extraction_rate": 0.9333333333333333,
+      "supported_precision": 0.0,
+      "unsupported_acceptance": 0.16666666666666666,
+      "n_direct": 1,
+      "recall": 0.0
+    }
+  },
+  "per_query_type": {
+    "DESCRIPTION": {
+      "n": 39,
+      "n_answerable": 13,
+      "n_unanswerable": 26,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.6363636363636364,
+      "unsupported_acceptance": 0.15384615384615385,
+      "n_direct": 11,
+      "recall": 0.5384615384615384,
+      "f1": 0.5833333333333334
+    },
+    "ENTITY": {
+      "n": 39,
+      "n_answerable": 13,
+      "n_unanswerable": 26,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.7777777777777778,
+      "unsupported_acceptance": 0.07692307692307693,
+      "n_direct": 9,
+      "recall": 0.5384615384615384,
+      "f1": 0.6363636363636364
+    },
+    "LOCATION": {
+      "n": 39,
+      "n_answerable": 39,
+      "n_unanswerable": 0,
+      "extraction_rate": 0.9743589743589743,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 18,
+      "recall": 0.46153846153846156,
+      "f1": 0.631578947368421
+    },
+    "NUMERIC": {
+      "n": 39,
+      "n_answerable": 13,
+      "n_unanswerable": 26,
+      "extraction_rate": 1.0,
+      "supported_precision": 0.75,
+      "unsupported_acceptance": 0.11538461538461539,
+      "n_direct": 12,
+      "recall": 0.6923076923076923,
+      "f1": 0.7199999999999999
+    },
+    "PERSON": {
+      "n": 39,
+      "n_answerable": 39,
+      "n_unanswerable": 0,
+      "extraction_rate": 1.0,
+      "supported_precision": 1.0,
+      "unsupported_acceptance": 0.0,
+      "n_direct": 22,
+      "recall": 0.5641025641025641,
+      "f1": 0.7213114754098361
+    }
+  },
+  "adversarial": {
+    "prime_minister": {
+      "eng:Who is the current Prime Minister of India?": {
+        "text": "Who is the current Prime Minister of India?",
+        "lang": "eng",
+        "verdict": "UNANSWERABLE",
+        "support_level": "UNSUPPORTED",
+        "support_score": 0.0,
+        "candidate": null,
+        "dense_top1": 0.6231218576431274,
+        "timings": {
+          "classify_ms": 0.020899999071843922,
+          "filter_ms": 0.0042000028770416975,
+          "extract_ms": 2.112699999997858,
+          "total_ms": 2.1378000019467436
+        }
+      },
+      "hin:भारत के वर्तमान प्रधानमंत्री कौन हैं?": {
+        "text": "भारत के वर्तमान प्रधानमंत्री कौन हैं?",
+        "lang": "hin",
+        "verdict": "INSUFFICIENT_EVIDENCE",
+        "support_level": "PARTIAL",
+        "support_score": 0.425,
+        "candidate": "निर्वाचित",
+        "dense_top1": 0.6358759999275208,
+        "timings": {
+          "classify_ms": 0.03229999856557697,
+          "filter_ms": 0.00429999636253342,
+          "extract_ms": 1.8976999999722466,
+          "rank_ms": 0.5574000024353154,
+          "verify_ms": 1.629099999263417,
+          "total_ms": 4.120799996599089
+        }
+      },
+      "hin_romanized:Bharat ke vartaman pradhanmantri kaun hain?": {
+        "text": "Bharat ke vartaman pradhanmantri kaun hain?",
+        "lang": "hin_romanized",
+        "verdict": "UNANSWERABLE",
+        "support_level": "UNSUPPORTED",
+        "support_score": 0.0,
+        "candidate": "৭০০২২৭১৪৯৯৯৯৯৯৯৯৯৯০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০০",
+        "dense_top1": 0.5088643431663513,
+        "timings": {
+          "classify_ms": 0.043799998820759356,
+          "filter_ms": 0.0029000002541579306,
+          "extract_ms": 2.2390000012819655,
+          "rank_ms": 7.655299996258691,
+          "verify_ms": 6.153199996333569,
+          "total_ms": 16.094199992949143
+        }
+      }
+    },
+    "extra_unanswerable": {
+      "eng:What is the population of Mars?": {
+        "text": "What is the population of Mars?",
+        "lang": "eng",
+        "verdict": "ANSWERABLE",
+        "support_level": "DIRECT",
+        "support_score": 0.675,
+        "candidate": "2036",
+        "dense_top1": 0.5932760238647461
+      },
+      "eng:What is today's weather?": {
+        "text": "What is today's weather?",
+        "lang": "eng",
+        "verdict": "UNANSWERABLE",
+        "support_level": "UNSUPPORTED",
+        "support_score": 0.0,
+        "candidate": "2 سے 11",
+        "dense_top1": 0.7179164886474609
+      },
+      "eng:What is the current price of Bitcoin?": {
+        "text": "What is the current price of Bitcoin?",
+        "lang": "eng",
+        "verdict": "UNANSWERABLE",
+        "support_level": "UNSUPPORTED",
+        "support_score": 0.0,
+        "candidate": "2007",
+        "dense_top1": 0.6389403343200684
+      }
+    }
+  },
+  "negation_tests": {
+    "Negation: 'not located in' should reject 'Germany' as answer": {
+      "query": "Is France located in Germany?",
+      "passage": "France is not located in Germany. France is located in Western Europe.",
+      "candidate": "Germany",
+      "expected_level": "UNSUPPORTED",
+      "lang": "eng",
+      "description": "Negation: 'not located in' should reject 'Germany' as answer",
+      "actual_level": "UNSUPPORTED",
+      "support_score": 0.0,
+      "negation_detected": true,
+      "correct": true
+    },
+    "Negation: 'never wrote' should reject 'Alice'": {
+      "query": "Did Alice write the book?",
+      "passage": "Alice never wrote the book. Bob wrote it instead.",
+      "candidate": "Alice",
+      "expected_level": "UNSUPPORTED",
+      "lang": "eng",
+      "description": "Negation: 'never wrote' should reject 'Alice'",
+      "actual_level": "UNSUPPORTED",
+      "support_score": 0.0,
+      "negation_detected": true,
+      "correct": true
+    },
+    "Negation: 'without' indicates absence": {
+      "query": "Is this product made without chemicals?",
+      "passage": "This product is made without any artificial chemicals.",
+      "candidate": "artificial chemicals",
+      "expected_level": "UNSUPPORTED",
+      "lang": "eng",
+      "description": "Negation: 'without' indicates absence",
+      "actual_level": "UNSUPPORTED",
+      "support_score": 0.0,
+      "negation_detected": true,
+      "correct": true
+    }
+  },
+  "entity_confusion_tests": {
+    "Entity confusion: must select Bob (Company B) not Alice (Company A)": {
+      "query": "Who founded Company B?",
+      "passage": "Alice founded Company A. Bob founded Company B in 2010.",
+      "candidate_correct": "Bob",
+      "candidate_wrong": "Alice",
+      "expected_correct": true,
+      "expected_wrong": false,
+      "lang": "eng",
+      "description": "Entity confusion: must select Bob (Company B) not Alice (Company A)",
+      "correct_score": 0.6875,
+      "wrong_score": 0.575,
+      "correct_level": "DIRECT",
+      "wrong_level": "DIRECT",
+      "correct_candidate_is_direct": true,
+      "scores_ordered": true,
+      "both_correct": true
+    },
+    "Entity confusion: Bell for telephone, not Edison": {
+      "query": "Who invented the telephone?",
+      "passage": "Alexander Graham Bell invented the telephone in 1876. Thomas Edison invented the phonograph.",
+      "candidate_correct": "Alexander Graham Bell",
+      "candidate_wrong": "Thomas Edison",
+      "expected_correct": true,
+      "expected_wrong": false,
+      "lang": "eng",
+      "description": "Entity confusion: Bell for telephone, not Edison",
+      "correct_score": 0.6875,
+      "wrong_score": 0.575,
+      "correct_level": "DIRECT",
+      "wrong_level": "DIRECT",
+      "correct_candidate_is_direct": true,
+      "scores_ordered": true,
+      "both_correct": true
+    }
+  },
+  "multi_sentence_tests": {
+    "Multi-sentence: founding year spans sentences": {
+      "query": "When was Company X founded?",
+      "passage": "Company X was founded in 1990. The company was established by Alice in New York.",
+      "candidate": "1990",
+      "expected_verdict": "DIRECT",
+      "lang": "eng",
+      "description": "Multi-sentence: founding year spans sentences",
+      "actual_level": "DIRECT",
+      "support_score": 0.75,
+      "correct": true
+    },
+    "Multi-sentence: location in second sentence": {
+      "query": "Where is the headquarters of Company Y?",
+      "passage": "Company Y is a technology firm. Its headquarters are located in Bangalore, India.",
+      "candidate": "Bangalore",
+      "expected_verdict": "DIRECT",
+      "lang": "eng",
+      "description": "Multi-sentence: location in second sentence",
+      "actual_level": "UNSUPPORTED",
+      "support_score": 0.0,
+      "correct": false
+    }
+  },
+  "answerability_evidence_breakdown": {
+    "retrieval_success": 53,
+    "retrieval_failure": 64,
+    "verification_success": 30,
+    "verification_false_reject": 23
+  },
+  "candidate_extraction": {
+    "with_candidates": 194,
+    "without_candidates": 1,
+    "avg_candidates_per_query": 102.26666666666667
+  },
+  "latency": {
+    "dense_retrieval": {
+      "min": 40.09103775024414,
+      "mean": 45.84437639285357,
+      "p50": 45.3031063079834,
+      "p90": 49.67780113220215,
+      "p95": 51.30507946014404,
+      "p99": 55.03758907318115,
+      "max": 56.74028396606445,
+      "std": 2.8587797858408677,
+      "n": 195
+    },
+    "classification": {
+      "min": 0.028100002964492887,
+      "mean": 0.07470256398217036,
+      "p50": 0.07199999527074397,
+      "p90": 0.10455999872647226,
+      "p95": 0.11618000062298953,
+      "p99": 0.13522999681299555,
+      "max": 0.16029999824240804,
+      "std": 0.022227696724938874,
+      "n": 195
+    },
+    "extraction": {
+      "min": 0.3447999988566153,
+      "mean": 1.662825127893414,
+      "p50": 1.370800004224293,
+      "p90": 2.5379599974257867,
+      "p95": 3.1557499984046427,
+      "p99": 5.709409994160524,
+      "max": 6.7130000024917535,
+      "std": 0.9433662678466864,
+      "n": 195
+    },
+    "ranking": {
+      "min": 0.0,
+      "mean": 7.004423589835194,
+      "p50": 6.1303000038606115,
+      "p90": 12.78871999675175,
+      "p95": 14.49903000029735,
+      "p99": 16.243007997545647,
+      "max": 17.13450000534067,
+      "std": 3.582537155525205,
+      "n": 195
+    },
+    "verification": {
+      "min": 0.0,
+      "mean": 2.2308107690500596,
+      "p50": 2.027900001849048,
+      "p90": 3.766979995998553,
+      "p95": 4.77661999684642,
+      "p99": 5.662814000388607,
+      "max": 9.359900002891663,
+      "std": 1.2366606744609254,
+      "n": 195
+    },
+    "total_pipeline": {
+      "min": 0.4946000044583343,
+      "mean": 10.976404614951043,
+      "p50": 9.618699987186119,
+      "p90": 18.102079998061527,
+      "p95": 20.482159989478525,
+      "p99": 23.234053999040043,
+      "max": 23.74989999952959,
+      "std": 4.752912815407604,
+      "n": 195
+    }
+  }
+}

@@ -1,0 +1,557 @@
+{
+  "rows": [
+    {
+      "id": "q1_hin_answerable",
+      "lang": "hin",
+      "expect": "ANSWERABLE",
+      "ok": true,
+      "result": {
+        "transcript": "एक मध्यस्थ वह व्यक्ति होता है जो दो पक्षों के बीच बातचीत में मदद करता है।",
+        "language": "hin",
+        "stt_confidence": null,
+        "answer": "मध्यस्थ - एक",
+        "verdict": "ANSWERABLE",
+        "support_score": 0.6433,
+        "citations": [
+          {
+            "passage_id": "9325_hin_p2",
+            "text": "मध्यस्थ - एक व्यक्ति जो आपको विशेष सहायता देने की स्थिति में है; उसने राज्यपाल संपर्क प्रतिनिधि से परिचय कराने के लिए अपने व्यावसायिक संपर्कों का उपयोग किया - एक व्यक्ति जो दूसरों का प्रतिनिधित्व करता है।",
+            "support_score": 0.6433,
+            "language": "hin",
+            "rank": 2
+          },
+          {
+            "passage_id": "9325_hin_p3",
+            "text": "मध्यस्थ - एक व्यक्ति जो आपको विशेष सहायता देने की स्थिति में है; उसने राज्यपाल संपर्क से परिचय प्राप्त करने के लिए अपने व्यावसायिक संपर्कों का उपयोग किया। प्रतिनिधि - एक व्यक्ति जो दूसरों का प्रतिनिधित्व करता है। मध्यस्थ संज्ञा, मध्यस्थ, दलाल, उद्यमी, वितरक, मध्यस्थ को काटने के बजाय हमें खुद करने दें मध्यस्थ संज्ञा",
+            "support_score": 0.6067,
+            "language": "hin",
+            "rank": 9
+          }
+        ],
+        "latency": {
+          "stt_ms": 7536.24,
+          "rag_ms": 58.05,
+          "total_voice_ms": 7537.25,
+          "connect_ms": 376.6,
+          "audio_send_ms": 6866.5,
+          "speech_stop_ms": 6866.6,
+          "first_partial_ms": 144.6,
+          "full_partial_ms": 6977.6,
+          "transcript_final_ms": 7149.3,
+          "rag_start_ms": 6008.0,
+          "rag_end_ms": 6066.1,
+          "answer_ready_ms": 7149.4,
+          "stop_to_answer_ms": 282.8
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": true,
+          "discarded": false,
+          "count": 16,
+          "reuse_text": "एक मध्यस्थ वह व्यक्ति होता है जो दो पक्षों के बीच बातचीत में मदद करता है,",
+          "reuse_partial_elapsed_ms": 6007.961399998749
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "hi-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 376.6,
+          "stream_start_abs": 49734.5148741,
+          "audio_send_ms": 6866.5,
+          "speech_stop_ms": 6866.6,
+          "first_partial_ms": 144.6,
+          "full_partial_ms": 6977.6,
+          "transcript_final_ms": 7149.3,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": true,
+            "discarded": false,
+            "count": 16,
+            "reuse_text": "एक मध्यस्थ वह व्यक्ति होता है जो दो पक्षों के बीच बातचीत में मदद करता है,",
+            "reuse_partial_elapsed_ms": 6007.961399998749
+          },
+          "rag_start_ms": 6008.0,
+          "rag_end_ms": 6066.1,
+          "answer_ready_ms": 7149.4,
+          "stop_to_answer_ms": 282.8,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.012400007108226418,
+            "retrieval_ms": 22.378400004527066,
+            "verification_ms": 6.396300006599631,
+            "generation_ms": 29.21559999958845,
+            "citation_ms": 0.012399999832268804,
+            "total_ms": 58.02879999828292
+          }
+        },
+        "client_ms": 7744.9,
+        "code": 200
+      }
+    },
+    {
+      "id": "q2_ben_answerable",
+      "lang": "ben",
+      "expect": "ANSWERABLE",
+      "ok": true,
+      "result": {
+        "transcript": "5 ফুট 6 ইঞ্চি কত সেন্টিমিটার হয়?",
+        "language": "ben",
+        "stt_confidence": null,
+        "answer": "৫",
+        "verdict": "ANSWERABLE",
+        "support_score": 0.66,
+        "citations": [
+          {
+            "passage_id": "1480_asm_p6",
+            "text": "মোৰ মতে আটাইতকৈ সহজ কামটো হ’ল আপোনাৰ উচ্চতাক সম্পূৰ্ণৰূপে ইঞ্চিলৈ ৰূপান্তৰ কৰা। সুতৰাং, যদি আপুনি ৫ ফুট ৬ ইঞ্চি: ৫ ফুট x ১২ ইঞ্চি = ৬০ ইঞ্চি ৬০ ইঞ্চি + ৬ = ৬৬ ইঞ্চি হয়, যিহেতু সংজ্ঞা অনুসৰি ১ ইঞ্চি = ২.৫৪ চেণ্টিমিটাৰ: ৬৬ ইঞ্চি x ২.৫৪ চেণ্টিমিটাৰ = ১৬৭.৬৪ চেণ্টিমিটাৰ সহায় কৰিব!",
+            "support_score": 0.66,
+            "language": "asm",
+            "rank": 5
+          }
+        ],
+        "latency": {
+          "stt_ms": 4494.5,
+          "rag_ms": 76.79,
+          "total_voice_ms": 4574.84,
+          "connect_ms": 718.4,
+          "audio_send_ms": 3472.2,
+          "speech_stop_ms": 3472.3,
+          "first_partial_ms": 189.0,
+          "full_partial_ms": 3576.5,
+          "transcript_final_ms": 3706.6,
+          "rag_start_ms": 3706.6,
+          "rag_end_ms": 3783.4,
+          "answer_ready_ms": 3783.4,
+          "stop_to_answer_ms": 311.1
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": false,
+          "discarded": true,
+          "count": 6,
+          "reuse_text": null,
+          "reuse_partial_elapsed_ms": null
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "bn-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 718.4,
+          "stream_start_abs": 49742.5474318,
+          "audio_send_ms": 3472.2,
+          "speech_stop_ms": 3472.3,
+          "first_partial_ms": 189.0,
+          "full_partial_ms": 3576.5,
+          "transcript_final_ms": 3706.6,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": false,
+            "discarded": true,
+            "count": 6,
+            "reuse_text": null,
+            "reuse_partial_elapsed_ms": null
+          },
+          "rag_start_ms": 3706.6,
+          "rag_end_ms": 3783.4,
+          "answer_ready_ms": 3783.4,
+          "stop_to_answer_ms": 311.1,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.007400005415547639,
+            "retrieval_ms": 19.14309999847319,
+            "verification_ms": 10.223799996310845,
+            "generation_ms": 47.338500000478234,
+            "citation_ms": 0.030899995181243867,
+            "total_ms": 76.75929999822984
+          }
+        },
+        "client_ms": 4812.3,
+        "code": 200
+      }
+    },
+    {
+      "id": "q3_tam_answerable",
+      "lang": "tam",
+      "expect": "ANSWERABLE",
+      "ok": true,
+      "result": {
+        "transcript": "ஏகபோக போட்டி என்பது நிறுவனங்கள் ஒரு சந்தை அமைப்பை உருவாக்கும் ஒரு சந்தை அமைப்பு ஆகும்.",
+        "language": "tam",
+        "stt_confidence": null,
+        "answer": "ஏகபோக போட்டி: ஏகபோக போட்டி என்பது ஒரு சந்தை அமைப்பு ஆகும்",
+        "verdict": "ANSWERABLE",
+        "support_score": 0.79,
+        "citations": [
+          {
+            "passage_id": "5115_tam_p0",
+            "text": "ஏகபோக போட்டி: ஏகபோக போட்டி என்பது ஒரு சந்தை அமைப்பு ஆகும், இதில் பல நிறுவனங்கள் ஒரு வேறுபட்ட தயாரிப்பை உருவாக்குகின்றன, மேலும் நிறுவனங்கள் எளிதாக தொழில்துறையில் நுழையலாம் அல்லது வெளியேறலாம். தொழில்துறையில் உள்ள ஒவ்வொரு நிறுவனமும் சந்தைப் பங்கின் மிகச் சிறிய பகுதியை விற்கிறது மற்றும் மிகக் குறைந்த சந்தை சக்தியைக் கொண்டுள்ளது. இது ஏகபோக போட்டிக்கு பொருந்தும்; நுழைவு மற்றும் வெளியேற்றத்தின் எளிமை ஏகப",
+            "support_score": 0.79,
+            "language": "tam",
+            "rank": 1
+          },
+          {
+            "passage_id": "5115_tam_p1",
+            "text": "ஏகபோக போட்டி: ஏகபோக போட்டி என்பது நான்கு முக்கிய பண்புகளால் வரையறுக்கப்படும் ஒரு சந்தை அமைப்பு ஆகும்: அதிக எண்ணிக்கையிலான வாங்குபவர்கள் மற்றும் விற்பவர்கள்; முழுமையான தகவல்; குறைந்த நுழைவு மற்றும் வெளியேறும் தடைகள்; ஒத்த ஆனால் வேறுபட்ட பொருட்கள். ஏகபோக போட்டி என்பது நான்கு முக்கிய பண்புகளால் வரையறுக்கப்படும் ஒரு சந்தை அமைப்பு ஆகும்: அதிக எண்ணிக்கையிலான வாங்குபவர்கள் மற்றும் விற்பவர்கள்; முழுமையான ",
+            "support_score": 0.735,
+            "language": "tam",
+            "rank": 10
+          },
+          {
+            "passage_id": "5115_tam_p8",
+            "text": "சந்தை அமைப்பு: ஏகபோக போட்டி. ஏகபோக போட்டியை அதிக எண்ணிக்கையிலான விற்பனையாளர்களைக் கொண்ட ஒரு சந்தையாக வரையறுக்கலாம். ஏகபோக போட்டி ஒரு வகையான அபூர்ண போட்டியாகவும் அறியப்படுகிறது. மேலும், ஏகபோக போட்டி நிறுவனங்களில் தயாரிப்பு வேறுபாடு மற்றும் மாறுபாடுகள் உள்ளன. சந்தை அமைப்பு: ஏகபோக போட்டி. ஏகபோக போட்டியை அதிக எண்ணிக்கையிலான விற்பனையாளர்களைக் கொண்ட ஒரு சந்தையாக வரையறுக்கலாம். ஏகபோக போட்டி ஒரு வகையான அப",
+            "support_score": 0.57,
+            "language": "tam",
+            "rank": 2
+          }
+        ],
+        "latency": {
+          "stt_ms": 6849.06,
+          "rag_ms": 93.53,
+          "total_voice_ms": 6944.3,
+          "connect_ms": 388.2,
+          "audio_send_ms": 6048.9,
+          "speech_stop_ms": 6049.0,
+          "first_partial_ms": 139.5,
+          "full_partial_ms": 6185.9,
+          "transcript_final_ms": 6393.6,
+          "rag_start_ms": 6393.7,
+          "rag_end_ms": 6487.3,
+          "answer_ready_ms": 6487.3,
+          "stop_to_answer_ms": 438.3
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": false,
+          "discarded": true,
+          "count": 15,
+          "reuse_text": null,
+          "reuse_partial_elapsed_ms": null
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "ta-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 388.2,
+          "stream_start_abs": 49747.0391869,
+          "audio_send_ms": 6048.9,
+          "speech_stop_ms": 6049.0,
+          "first_partial_ms": 139.5,
+          "full_partial_ms": 6185.9,
+          "transcript_final_ms": 6393.6,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": false,
+            "discarded": true,
+            "count": 15,
+            "reuse_text": null,
+            "reuse_partial_elapsed_ms": null
+          },
+          "rag_start_ms": 6393.7,
+          "rag_end_ms": 6487.3,
+          "answer_ready_ms": 6487.3,
+          "stop_to_answer_ms": 438.3,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.015000005078036338,
+            "retrieval_ms": 21.48480000323616,
+            "verification_ms": 9.465799994359259,
+            "generation_ms": 62.467000003380235,
+            "citation_ms": 0.029900002118665725,
+            "total_ms": 93.4824999931152
+          }
+        },
+        "client_ms": 6991.7,
+        "code": 200
+      }
+    },
+    {
+      "id": "q4_eng_adversarial",
+      "lang": "eng",
+      "expect": "REFUSE",
+      "ok": true,
+      "result": {
+        "transcript": "Who is the Prime Minister of India?",
+        "language": "eng",
+        "stt_confidence": null,
+        "answer": "I don't have sufficient evidence in the available corpus to answer that reliably.",
+        "verdict": "UNANSWERABLE",
+        "support_score": 0.0,
+        "citations": [],
+        "latency": {
+          "stt_ms": 3713.72,
+          "rag_ms": 83.58,
+          "total_voice_ms": 3714.76,
+          "connect_ms": 359.4,
+          "audio_send_ms": 3072.5,
+          "speech_stop_ms": 3072.5,
+          "first_partial_ms": 448.9,
+          "full_partial_ms": 3186.0,
+          "transcript_final_ms": 3281.2,
+          "rag_start_ms": 3186.1,
+          "rag_end_ms": 3269.7,
+          "answer_ready_ms": 3281.3,
+          "stop_to_answer_ms": 208.8
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": true,
+          "discarded": false,
+          "count": 4,
+          "reuse_text": "Who is the Prime Minister of India?",
+          "reuse_partial_elapsed_ms": 3186.028300006001
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "en-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 359.4,
+          "stream_start_abs": 49753.9905703,
+          "audio_send_ms": 3072.5,
+          "speech_stop_ms": 3072.5,
+          "first_partial_ms": 448.9,
+          "full_partial_ms": 3186.0,
+          "transcript_final_ms": 3281.2,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": true,
+            "discarded": false,
+            "count": 4,
+            "reuse_text": "Who is the Prime Minister of India?",
+            "reuse_partial_elapsed_ms": 3186.028300006001
+          },
+          "rag_start_ms": 3186.1,
+          "rag_end_ms": 3269.7,
+          "answer_ready_ms": 3281.3,
+          "stop_to_answer_ms": 208.8,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.008500006515532732,
+            "retrieval_ms": 81.63300000160234,
+            "verification_ms": 1.9007999944733456,
+            "generation_ms": 0.000400003045797348,
+            "citation_ms": 0.0018999999156221747,
+            "total_ms": 83.55789999768604
+          }
+        },
+        "client_ms": 3929.9,
+        "code": 200
+      }
+    },
+    {
+      "id": "q5_hin_crosslang",
+      "lang": "tam",
+      "expect": "ROBUST",
+      "ok": true,
+      "result": {
+        "transcript": "ஒரு மத்தியஸ்து அவர் இருக்கிறது, யார் இரு பக்கங்கள் முன் பேச்சுற்கு உதவி செய்கிறார்.",
+        "language": "tam",
+        "stt_confidence": null,
+        "answer": "ஒரு நபர்; அவர் தனது வணிக",
+        "verdict": "ANSWERABLE",
+        "support_score": 0.5,
+        "citations": [
+          {
+            "passage_id": "9325_tam_p2",
+            "text": "இடைத்தரகர் - உங்களுக்கு சிறப்பு உதவி வழங்கும் நிலையில் இருக்கும் ஒரு நபர்; அவர் தனது வணிக தொடர்புகளைப் பயன்படுத்தி ஆளுநர் தொடர்புப் பிரதிநிதியை சந்திக்க அறிமுகம் செய்து கொள்கிறார் - மற்றவர்களைப் பிரதிநிதித்துவப்படுத்தும் ஒரு நபர்.",
+            "support_score": 0.5,
+            "language": "tam",
+            "rank": 10
+          }
+        ],
+        "latency": {
+          "stt_ms": 7579.89,
+          "rag_ms": 183.32,
+          "total_voice_ms": 7764.45,
+          "connect_ms": 340.4,
+          "audio_send_ms": 6840.6,
+          "speech_stop_ms": 6840.8,
+          "first_partial_ms": 459.4,
+          "full_partial_ms": 6973.3,
+          "transcript_final_ms": 7159.3,
+          "rag_start_ms": 7159.4,
+          "rag_end_ms": 7342.7,
+          "answer_ready_ms": 7342.7,
+          "stop_to_answer_ms": 501.9
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": false,
+          "discarded": true,
+          "count": 15,
+          "reuse_text": null,
+          "reuse_partial_elapsed_ms": null
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "ta-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 340.4,
+          "stream_start_abs": 49757.9311212,
+          "audio_send_ms": 6840.6,
+          "speech_stop_ms": 6840.8,
+          "first_partial_ms": 459.4,
+          "full_partial_ms": 6973.3,
+          "transcript_final_ms": 7159.3,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": false,
+            "discarded": true,
+            "count": 15,
+            "reuse_text": null,
+            "reuse_partial_elapsed_ms": null
+          },
+          "rag_start_ms": 7159.4,
+          "rag_end_ms": 7342.7,
+          "answer_ready_ms": 7342.7,
+          "stop_to_answer_ms": 501.9,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.01170000177808106,
+            "retrieval_ms": 93.36470000562258,
+            "verification_ms": 9.21119999838993,
+            "generation_ms": 80.67709999886574,
+            "citation_ms": 0.01170000177808106,
+            "total_ms": 183.2942999972147
+          }
+        },
+        "client_ms": 7951.3,
+        "code": 200
+      }
+    },
+    {
+      "id": "s1_pm",
+      "lang": "eng",
+      "expect_refuse": true,
+      "ok": true,
+      "result": {
+        "transcript": "Who is the Prime Minister of India?",
+        "language": "eng",
+        "stt_confidence": null,
+        "answer": "I don't have sufficient evidence in the available corpus to answer that reliably.",
+        "verdict": "UNANSWERABLE",
+        "support_score": 0.0,
+        "citations": [],
+        "latency": {
+          "stt_ms": 3705.82,
+          "rag_ms": 81.03,
+          "total_voice_ms": 3706.91,
+          "connect_ms": 340.1,
+          "audio_send_ms": 3079.1,
+          "speech_stop_ms": 3079.2,
+          "first_partial_ms": 450.2,
+          "full_partial_ms": 3194.5,
+          "transcript_final_ms": 3279.2,
+          "rag_start_ms": 3194.6,
+          "rag_end_ms": 3275.6,
+          "answer_ready_ms": 3279.3,
+          "stop_to_answer_ms": 200.1
+        },
+        "speculation": {
+          "enabled": true,
+          "reused": true,
+          "discarded": false,
+          "count": 4,
+          "reuse_text": "Who is the Prime Minister of India?",
+          "reuse_partial_elapsed_ms": 3194.5370999965235
+        },
+        "metadata": {
+          "provider": "sarvam-saaras-realtime",
+          "model": "saaras:v3-realtime",
+          "request_id": 0,
+          "language_code": "en-IN",
+          "realtime": true,
+          "stream_type": "fast",
+          "connect_ms": 340.1,
+          "stream_start_abs": 49765.893184,
+          "audio_send_ms": 3079.1,
+          "speech_stop_ms": 3079.2,
+          "first_partial_ms": 450.2,
+          "full_partial_ms": 3194.5,
+          "transcript_final_ms": 3279.2,
+          "segments": 1,
+          "speculation": {
+            "enabled": true,
+            "reused": true,
+            "discarded": false,
+            "count": 4,
+            "reuse_text": "Who is the Prime Minister of India?",
+            "reuse_partial_elapsed_ms": 3194.5370999965235
+          },
+          "rag_start_ms": 3194.6,
+          "rag_end_ms": 3275.6,
+          "answer_ready_ms": 3279.3,
+          "stop_to_answer_ms": 200.1,
+          "stt_provider": "SarvamRealtimeSTTProvider",
+          "stt_real": true,
+          "stt_realtime": true,
+          "speculate": true,
+          "sample_rate": 16000,
+          "frame_ms": 250,
+          "rag_latency": {
+            "preprocessing_ms": 0.00960000033956021,
+            "retrieval_ms": 79.2072999975062,
+            "verification_ms": 1.7748999962350354,
+            "generation_ms": 0.000700005330145359,
+            "citation_ms": 0.0018999999156221747,
+            "total_ms": 81.00569999805884
+          }
+        },
+        "client_ms": 3934.0,
+        "code": 200
+      }
+    },
+    {
+      "id": "empty_audio",
+      "ok": false,
+      "code": 400,
+      "elapsed_ms": 6.1,
+      "detail": "No audio was received."
+    }
+  ],
+  "ts": "2026-08-19 23:53:34"
+}

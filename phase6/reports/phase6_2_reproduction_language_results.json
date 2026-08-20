@@ -1,0 +1,17 @@
+{
+  "baseline_p50": 103.60715000024356,
+  "baseline_p95": 310.42006000152423,
+  "corrected_p50": 115.60300000019197,
+  "corrected_p95": 268.9253549962813,
+  "evaluable_recall_10": 0.3595505617977528,
+  "evaluable_f1": 0.1069371798441415,
+  "refusal_f1": 0.0,
+  "incomplete_f1": 0.07926829268292683,
+  "evaluable_groundedness": 0.9887640449438202,
+  "refusal_groundedness": 1.0,
+  "incomplete_groundedness": 1.0,
+  "route_counts": {
+    "Model-Free": 139,
+    "Qwen Fallback": 1
+  }
+}
