@@ -4,6 +4,8 @@ An evidence-verified, multilingual retrieval-augmented question-answering
 system over a 139,147-passage Indic-language corpus — built for a
 judge-facing demo with real latency numbers.
 
+<!-- deployment-trigger: no-op documentation change to redeploy the production site on Netlify -->
+
 ```
 Query → GPU dense retrieval → negation guard → frozen evidence verification
       → extractive answer generation → citations → answer / refusal
