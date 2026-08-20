@@ -178,9 +178,19 @@ python -m uvicorn src.rag.api:app --host 127.0.0.1 --port 8765
   python -m http.server 8123 --directory dist
   ```
 
-  → http://127.0.0.1:8123/ (the API's own `GET /` serves a legacy embedded
-  page and is not the shipped frontend). For development: `npm run dev`
-  (Vite dev server, port 8123).
+  → http://127.0.0.1:8123/ (the API's own `GET /` serves the built frontend
+  when `frontend/dist` exists, otherwise a legacy embedded page). For
+  development: `npm run dev` (Vite dev server, port 8123).
+- The frontend reaches the backend through `VITE_API_BASE_URL` (build-time).
+  Unset → `http://127.0.0.1:8765` (local default). To point a production
+  build at a deployed backend:
+
+  ```bash
+  cd frontend
+  VITE_API_BASE_URL=https://your-backend.example.com npm run build
+  ```
+
+  See `frontend/.env.example`.
 - `GET /health` — readiness + warmup time
 - `POST /query` — `{"text": "...", "language": "hin"}` (language optional)
 - `POST /voice/stream?language=auto&sample_rate=16000&frame_ms=250&speculate=1`
@@ -191,9 +201,22 @@ python -m uvicorn src.rag.api:app --host 127.0.0.1 --port 8765
 
 ## 11. Deployment
 
-**Not serverless-compatible** (needs GPU + 655 MB local corpus/index + 2.7 GB
-VRAM). See [`docs/retrieval/DEPLOYMENT.md`](docs/retrieval/DEPLOYMENT.md) for
-GPU VM and Docker options.
+**Two-part architecture.** The backend is **not serverless-compatible** (needs
+GPU + 655 MB corpus/index + 2.7 GB VRAM + 3 GB models). GitHub Pages can only
+serve static files, so it hosts the **frontend**; the **FastAPI backend** runs
+on a GPU VM/container. See [`docs/retrieval/DEPLOYMENT.md`](docs/retrieval/DEPLOYMENT.md).
+
+- **Frontend → GitHub Pages:** `.github/workflows/deploy.yml` builds
+  `frontend/dist` on every push to `main` and publishes it.
+  One-time setup: *Settings → Pages → Build and deployment → Source:
+  "GitHub Actions"*. The site is served at
+  `https://<owner>.github.io/VoiceRagAgent/`.
+- **Backend → GPU VM/container:** run the Docker image (or uvicorn directly)
+  with `data/` mounted and `SARVAM_API_KEY` set (see `Dockerfile`).
+- **Wiring:** build the frontend with `VITE_API_BASE_URL` set to the deployed
+  backend URL, and set `CORS_ORIGINS` on the backend to the Pages origin.
+  The backend defaults already allow
+  `https://prasiddh2140.github.io` plus local dev origins.
 
 ## 12. Known limitations (honest)
 
@@ -222,7 +245,7 @@ GPU VM and Docker options.
 | 11-13 | Sarvam STT, voice latency work, realtime streaming path |
 | 14-14.1 | Realtime STT probes + latency evidence (see `phase14/`) |
 | 15 | Frontend UX + mock consistency correction (`phase15/`) |
-| 16 | Real backend integration: `frontend/real/ragClient.js` → `/voice/stream` + `/query`, live browser-verified (`phase16/`) |
+| 16 | Real backend integration: `frontend/src/services/ragClient.ts` → `/voice/stream` + `/query`, live browser-verified (`phase16/`) |
 
 Reports: [`docs/retrieval/`](docs/retrieval/) (PHASE7B_FROZEN,
 PHASE8_RAG_SERVICE_REPORT, PHASE9_PRODUCT_INTEGRATION_REPORT, DEPLOYMENT).

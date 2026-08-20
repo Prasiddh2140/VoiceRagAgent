@@ -149,12 +149,23 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Multilingual RAG Assistant", lifespan=lifespan)
 
-# The frontend is served as a static site (frontend/) and calls the API
-# cross-origin from the browser; without this, real fetch() requests are
-# blocked. Restricted to local dev origins.
+# The frontend (GitHub Pages or local Vite) calls the API cross-origin from
+# the browser. Origins are configurable via CORS_ORIGINS (comma-separated);
+# the defaults cover local development and the GitHub Pages site for this
+# repo. Set CORS_ORIGINS to the real deployed frontend origin in production.
+def _cors_origins() -> list[str]:
+    env = os.environ.get("CORS_ORIGINS", "").strip()
+    if env:
+        return [o.strip() for o in env.split(",") if o.strip()]
+    return [
+        "http://127.0.0.1:8123",
+        "http://localhost:8123",
+        "https://prasiddh2140.github.io",
+    ]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:8123", "http://localhost:8123"],
+    allow_origins=_cors_origins(),
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
@@ -282,11 +293,6 @@ def voice_query(request: VoiceQueryRequest) -> Dict[str, Any]:
     }
 
 
-@app.get("/", include_in_schema=False)
-def index() -> FileResponse:
-    return FileResponse(STATIC_DIR / "index.html")
-
-
 def _pcm_frames(raw: Iterator[bytes], sample_rate: int, frame_ms: int) -> Iterator[bytes]:
     """Buffer arbitrary request bytes into fixed-duration PCM16 frames."""
     frame_bytes = sample_rate * frame_ms // 1000 * 2
@@ -410,3 +416,24 @@ async def voice_stream(request: Request) -> Dict[str, Any]:
         "speculation": spec,
         "metadata": meta,
     }
+
+
+# --- Static frontend ---
+# Mounted LAST so the API routes above (/,health, /query, /voice/*) keep
+# priority. When the built React frontend (frontend/dist) is present it is
+# served directly by FastAPI (no second server needed); otherwise the legacy
+# embedded page at / is used (local dev without a frontend build).
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+
+if FRONTEND_DIST.is_dir():
+    from fastapi.staticfiles import StaticFiles
+
+    app.mount(
+        "/",
+        StaticFiles(directory=str(FRONTEND_DIST), html=True),
+        name="frontend",
+    )
+else:
+    @app.get("/", include_in_schema=False)
+    def index() -> FileResponse:
+        return FileResponse(STATIC_DIR / "index.html")

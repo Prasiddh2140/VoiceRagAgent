@@ -12,7 +12,9 @@
 
 import type { RagResponse, HealthStatus, Citation } from '../types/rag';
 
-const API_BASE = 'http://127.0.0.1:8765';
+const API_BASE = (
+  (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? 'http://127.0.0.1:8765'
+).replace(/\/+$/, '');
 const SAMPLE_RATE = 16000;
 
 class ApiError extends Error {

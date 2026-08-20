@@ -6,6 +6,41 @@ It requires an NVIDIA GPU with ~5 GB of free GPU memory, ~2.5 GB of runtime
 models, and a 655 MB read-only corpus/index bundle. No Vercel / Cloud Run
 free tier / Lambda supports this. Use a small GPU VM or an on-prem machine.
 
+## Two-part deployment (production)
+
+GitHub Pages hosts the **frontend**; a GPU VM/container hosts the **backend**.
+
+```
+Browser
+   │
+   ├─ GET  https://<owner>.github.io/VoiceRagAgent/   (GitHub Pages, static)
+   │     └─ built React app from frontend/dist (workflow: .github/workflows/deploy.yml)
+   │
+   └─ POST /query, /voice/stream, GET /health
+         └─ https://<backend-host>/   (FastAPI on GPU VM/container)
+```
+
+1. **Frontend (GitHub Pages):** on every push to `main`,
+   `.github/workflows/deploy.yml` runs `npm ci && npm run build` and uploads
+   `frontend/dist` with `actions/deploy-pages`. One-time setup in repo
+   settings: *Settings → Pages → Build and deployment → Source: "GitHub
+   Actions"*. Asset paths are relative (`base: './'`), so the site works at
+   the project subpath.
+2. **Backend (GPU VM/container):** run the Docker image or uvicorn directly
+   (see below) with `data/` mounted and `SARVAM_API_KEY` set.
+3. **Wiring:** build the frontend with the deployed backend URL baked in:
+
+   ```bash
+   cd frontend
+   VITE_API_BASE_URL=https://<backend-host> npm run build
+   ```
+
+   and allow the Pages origin on the backend via `CORS_ORIGINS` (defaults
+   already include `https://prasiddh2140.github.io` plus local dev origins).
+
+> Note: if the backend is not yet deployed, the Pages frontend loads but
+> reports the backend as offline — the UI itself will not 404.
+
 ## What must run where
 
 | Component | Hardware | Size | Load time |
@@ -65,6 +100,8 @@ until warmup completes.
 | `STT_STREAM_PROVIDER` | `realtime` (CURRENT Realtime WebSocket API, default) or `legacy` (older streaming WebSocket provider, A/B fallback) | `realtime` |
 | `SARVAM_API_KEY` | REAL voice STT (Sarvam Saaras) — set on the demo machine, never commit | — |
 | `SARVAM_TIMEOUT_S` | Sarvam request timeout | `25` |
+| `CORS_ORIGINS` | comma-separated allowed frontend origins (overrides defaults) | `http://127.0.0.1:8123,http://localhost:8123,https://prasiddh2140.github.io` |
+| `PORT` | port the platform assigns (Dockerfile uses it when set) | `8765` |
 
 ## Operations notes
 
