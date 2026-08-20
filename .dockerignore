@@ -1,0 +1,92 @@
+# =============================================================================
+# Docker build context exclusions.
+#
+# The production image must NOT contain the ~53 GB MSMARCO-XI training/
+# validation dataset, research artifacts, secrets, or local caches.
+#
+# Runtime data (data/) is MOUNTED at runtime, not baked into the image:
+#   - data/models/multilingual_retriever/full_train   (retriever model)
+#   - data/production/corpus/corpus.jsonl             (corpus)
+#   - data/production/indexes/dense/passage_flat.index (FAISS index)
+#   - data/production/indexes/dense/passage_ids.json  (passage ids)
+#
+# The QA model is BAKED into the image deterministically from
+# docker/hf-cache/ (see scripts/prepare_docker_cache.py + Dockerfile).
+# docker/hf-cache/ is intentionally NOT excluded below.
+# =============================================================================
+
+# --- Git / secrets ---
+.git
+.gitignore
+.gitattributes
+.env
+.env.*
+!.env.example
+
+# --- Research data: MUST NOT ship in the image (~53 GB) ---
+train/
+validation/
+checkpoints/
+phase4/data/
+phase4/indexes/
+phase4/results/
+phase14/results/
+phase17/*.jsonl
+
+# --- Runtime data: mounted at runtime, NOT baked ---
+data/
+
+# --- Node / frontend (frontend/dist is built inside the image) ---
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+npm-debug.log*
+
+# --- Python caches / envs ---
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# --- Generated / temporary / audio artifacts ---
+*.log
+*.tmp
+*.temp
+*.pid
+*.bak
+*.wav
+*.mp3
+*.pcm
+*.webm
+*.opus
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.pkl
+*.pickle
+*.h5
+*.joblib
+*.parquet
+
+# --- QA model cache IS baked into the image; re-include it wholesale ---
+!docker/hf-cache/**
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

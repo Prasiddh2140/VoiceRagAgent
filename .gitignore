@@ -85,3 +85,6 @@ Thumbs.db
 *.h5
 *.joblib
 *.parquet
+
+# --- Docker build staging (QA model cache baked into the image) ---
+docker/hf-cache/

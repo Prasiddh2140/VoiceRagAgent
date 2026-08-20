@@ -149,10 +149,11 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(title="Multilingual RAG Assistant", lifespan=lifespan)
 
-# The frontend (GitHub Pages or local Vite) calls the API cross-origin from
-# the browser. Origins are configurable via CORS_ORIGINS (comma-separated);
-# the defaults cover local development and the GitHub Pages site for this
-# repo. Set CORS_ORIGINS to the real deployed frontend origin in production.
+# The frontend (Netlify, GitHub Pages, or local Vite) calls the API
+# cross-origin from the browser. Origins are configurable via CORS_ORIGINS
+# (comma-separated); the defaults cover local development plus the deployed
+# frontend origins for this repo. Set CORS_ORIGINS to override for other
+# frontend hosts in production.
 def _cors_origins() -> list[str]:
     env = os.environ.get("CORS_ORIGINS", "").strip()
     if env:
@@ -160,6 +161,7 @@ def _cors_origins() -> list[str]:
     return [
         "http://127.0.0.1:8123",
         "http://localhost:8123",
+        "https://voiceragagent.netlify.app",
         "https://prasiddh2140.github.io",
     ]
 
