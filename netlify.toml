@@ -1,0 +1,19 @@
+# Netlify deployment config for the Voice RAG Agent frontend.
+#
+# The React/Vite app lives in frontend/ (repo root holds the backend and
+# research files). Netlify must build inside frontend/ and publish the
+# Vite output (frontend/dist).
+#
+# Site URL: https://<site-name>.netlify.app/   (served at the domain root)
+#
+# Optional environment variable (set in Netlify UI: Site settings > Env vars):
+#   VITE_API_BASE_URL=https://<production-backend-url>
+# If unset, the bundle falls back to http://127.0.0.1:8765 (local dev only).
+
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
